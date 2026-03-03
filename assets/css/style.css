@@ -106,7 +106,10 @@ a {
   text-decoration: none;
 }
 
-img { height: auto; }
+img {
+  max-width: 100%;
+  height: auto;
+}
 
 button {
   background: none;
@@ -278,17 +281,16 @@ body {
 }
 
 .has-scrollbar {
-  display: flex;
-  align-items: center;
+  display: grid;
   gap: 30px;
-  overflow-x: auto;
-  scroll-snap-type: inline mandatory;
-  padding-block-end: 20px;
+  overflow: visible;
+  scroll-snap-type: none;
+  padding-block-end: 0;
 }
 
 .scrollbar-item {
   min-width: 100%;
-  scroll-snap-align: start;
+  scroll-snap-align: unset;
 }
 
 .has-scrollbar::-webkit-scrollbar { height: 16px; }
@@ -419,11 +421,11 @@ body {
 .hero-banner { aspect-ratio: var(--width) / var(--height); }
 
 .hero-banner img {
-  position: absolute;
-  bottom: 0;
-  right: 0;
-  width: 90%;
-  z-index: -1;
+  position: relative;
+  width: 100%;
+  max-width: 560px;
+  margin-inline: auto;
+  z-index: 0;
 }
 
 
@@ -434,7 +436,15 @@ body {
   #SERVICE
 \*-----------------------------------*/
 
-.service-banner { display: none; }
+.service-banner {
+  display: block;
+  position: relative;
+}
+
+.service-banner img {
+  width: 100%;
+  margin-block-start: 0;
+}
 
 .service { text-align: center; }
 
@@ -718,7 +728,9 @@ body {
    * WORK
    */
 
-  .scrollbar-item { min-width: calc(50% - 15px); }
+  .has-scrollbar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+  .scrollbar-item { min-width: 0; }
 
 
 
@@ -948,11 +960,21 @@ body {
     grid-template-columns: 1fr 1fr;
   }
 
+  .has-scrollbar { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
   .hero :is(.section-subtitle, .btn) { margin-inline: 0; }
 
   .hero .section-title { text-align: left; }
 
   .hero-banner img { width: 55%; }
+
+  .hero-banner img {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    margin-inline: 0;
+    z-index: -1;
+  }
 
 
 
